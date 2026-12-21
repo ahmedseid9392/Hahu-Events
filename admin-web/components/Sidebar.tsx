@@ -128,33 +128,16 @@ export default function Sidebar() {
       <aside className="fixed inset-x-0 bottom-0 z-40 flex h-16 flex-row items-center justify-between border-t border-[#64748B]/20 bg-[#1E293B] p-2 text-[#F8FAFC] md:sticky md:top-0 md:h-dvh md:w-64 md:flex-col md:items-stretch md:border-r md:border-t-0 md:p-5 md:shrink-0">
         <div className="flex w-full items-center md:block">
           {/* Brand Header */}
-          <div className="hidden items-center justify-between gap-2 px-1 md:mb-8 md:flex md:px-2">
-            <div className="flex items-center gap-3">
-              <div className="p-1.5 bg-white rounded-xl text-white shrink-0 shadow-sm">
-                <img src="/logo.png" alt="HahuEvents Logo" className="w-7 h-7 md:w-8 md:h-8 rounded-lg object-contain" />
-              </div>
-              <div className="hidden md:block">
-                <h1 className="text-xl font-bold tracking-tight text-[#F8FAFC]">HahuEvents</h1>
-                <p className="text-xs text-[#FB923C] font-semibold tracking-wider">
-                  {isOrganizer && !isAdmin ? "ORGANIZER PORTAL" : "ADMIN PORTAL"}
-                </p>
-              </div>
+          <div className="hidden items-center gap-3 px-1 md:mb-8 md:flex md:px-2">
+            <div className="p-1.5 bg-white rounded-xl text-white shrink-0 shadow-sm">
+              <img src="/logo.png" alt="HahuEvents Logo" className="w-7 h-7 md:w-8 md:h-8 rounded-lg object-contain" />
             </div>
-
-            {/* Notification Bell Icon */}
-            <button
-              onClick={() => {
-                setShowNotifModal(true);
-                handleMarkAllRead();
-              }}
-              className="relative p-2 rounded-xl text-[#94A3B8] hover:text-white hover:bg-white/10 transition cursor-pointer"
-              title="In-App Notifications"
-            >
-              <Bell className="w-5 h-5" />
-              {hasUnread && (
-                <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse" />
-              )}
-            </button>
+            <div className="hidden md:block">
+              <h1 className="text-xl font-bold tracking-tight text-[#F8FAFC]">HahuEvents</h1>
+              <p className="text-xs text-[#FB923C] font-semibold tracking-wider">
+                {isOrganizer && !isAdmin ? "ORGANIZER PORTAL" : "ADMIN PORTAL"}
+              </p>
+            </div>
           </div>
 
           {/* Navigation Links */}
@@ -182,8 +165,30 @@ export default function Sidebar() {
           </nav>
         </div>
 
-        {/* Sidebar Footer: Theme Toggle & Logout */}
+        {/* Sidebar Footer: Notifications, Theme Toggle & Logout */}
         <div className="flex flex-col gap-2 border-l border-[#64748B]/20 pl-1 md:border-l-0 md:border-t md:pl-0 md:pt-4">
+          <button
+            onClick={() => {
+              setShowNotifModal(true);
+              handleMarkAllRead();
+            }}
+            className="flex items-center justify-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#94A3B8] hover:text-white transition-all cursor-pointer hover:bg-white/5 md:w-full md:justify-start md:px-4 md:py-2.5 relative"
+            title="In-App Notifications"
+          >
+            <div className="relative shrink-0">
+              <Bell className="w-5 h-5 text-[#94A3B8]" />
+              {hasUnread && (
+                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse" />
+              )}
+            </div>
+            <span className="hidden md:inline">Notifications</span>
+            {hasUnread && (
+              <span className="hidden md:inline-flex ml-auto text-[10px] font-bold bg-red-500/20 text-red-400 px-2 py-0.5 rounded-full border border-red-500/30">
+                New
+              </span>
+            )}
+          </button>
+
           <button
             onClick={toggleTheme}
             className="flex items-center justify-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#94A3B8] hover:text-white transition-all cursor-pointer hover:bg-white/5 md:w-full md:justify-start md:px-4 md:py-2.5"
