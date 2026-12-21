@@ -34,6 +34,7 @@ fun AppNavigation(
     val route = currentRoute ?: ""
 
     val showBottomBar = route.isNotEmpty() &&
+            route != "splash" &&
             route != "login" &&
             route != "signup" &&
             route != "organizer_waiting" &&
@@ -59,7 +60,7 @@ fun AppNavigation(
 
         NavHost(
             navController = navController,
-            startDestination = BottomNavItem.Home.route,
+            startDestination = "splash",
             modifier = modifier.padding(bottom = innerPadding.calculateBottomPadding()),
             enterTransition = { fadeIn(animationSpec = tween(300)) },
             exitTransition = { fadeOut(animationSpec = tween(300)) },
@@ -67,26 +68,69 @@ fun AppNavigation(
             popExitTransition = { fadeOut(animationSpec = tween(300)) }
         ) {
 
+            // SPLASH SCREEN
+            composable("splash") {
+                SplashScreen(
+                    onSplashFinished = {
+                        navController.navigate("check_role") {
+                            popUpTo("splash") { inclusive = true }
+                        }
+                    }
+                )
+            }
+
             // ROLE CHECK
             composable("check_role") {
+                LaunchedEffect(Unit) {
+                    if (!authViewModel.isUserLoggedIn()) {
+                        navController.navigate("login") {
+                            popUpTo("check_role") { inclusive = true }
+                        }
+                    } else {
+                        authViewModel.fetchUserProfile()
+                    }
+                }
+
                 LaunchedEffect(userData) {
-                    if (userData == null) authViewModel.fetchUserProfile()
-                    userData?.let { data ->
-                        val role = data["role"] as? String
-                        val isApproved = data["isApproved"] as? Boolean ?: false
-                        when (role) {
-                            "admin" -> navController.navigate(BottomNavItem.Home.route) { popUpTo("check_role") { inclusive = true } }
-                            "Organizer" -> {
-                                if (isApproved) {
-                                    navController.navigate("organizer_dashboard") { popUpTo("check_role") { inclusive = true } }
-                                } else {
-                                    navController.navigate("organizer_waiting") { popUpTo("check_role") { inclusive = true } }
+                    if (authViewModel.isUserLoggedIn()) {
+                        userData?.let { data ->
+                            val role = data["role"] as? String
+                            val isApproved = data["isApproved"] as? Boolean ?: false
+                            when (role) {
+                                "admin" -> navController.navigate(BottomNavItem.Home.route) {
+                                    popUpTo("check_role") { inclusive = true }
+                                }
+                                "Organizer" -> {
+                                    if (isApproved) {
+                                        navController.navigate("organizer_dashboard") {
+                                            popUpTo("check_role") { inclusive = true }
+                                        }
+                                    } else {
+                                        navController.navigate("organizer_waiting") {
+                                            popUpTo("check_role") { inclusive = true }
+                                        }
+                                    }
+                                }
+                                else -> navController.navigate(BottomNavItem.Home.route) {
+                                    popUpTo("check_role") { inclusive = true }
                                 }
                             }
-                            else -> navController.navigate(BottomNavItem.Home.route) { popUpTo("check_role") { inclusive = true } }
                         }
                     }
                 }
+
+                // Fallback timeout: If logged in but userData takes > 3.5 seconds, navigate to Home
+                LaunchedEffect(Unit) {
+                    if (authViewModel.isUserLoggedIn()) {
+                        kotlinx.coroutines.delay(3500)
+                        if (navController.currentDestination?.route == "check_role") {
+                            navController.navigate(BottomNavItem.Home.route) {
+                                popUpTo("check_role") { inclusive = true }
+                            }
+                        }
+                    }
+                }
+
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     LoadingState(message = "Checking account status...")
                 }
