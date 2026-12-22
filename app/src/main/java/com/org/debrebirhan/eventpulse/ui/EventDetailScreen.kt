@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.provider.CalendarContract
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -29,10 +30,13 @@ import coil.compose.AsyncImage
 import com.org.debrebirhan.eventpulse.R
 import com.org.debrebirhan.eventpulse.data.Booking
 import com.org.debrebirhan.eventpulse.data.Event
+import com.org.debrebirhan.eventpulse.notification.ReminderScheduler
 import com.org.debrebirhan.eventpulse.ui.components.*
 import com.org.debrebirhan.eventpulse.ui.theme.IvoryLight
 import com.org.debrebirhan.eventpulse.viewmodel.AuthViewModel
 import com.org.debrebirhan.eventpulse.viewmodel.EventViewModel
+
+private const val DEFAULT_CALENDAR_EVENT_DURATION_MS = 2L * 60L * 60L * 1000L
 
 private fun buildShareEventText(
     context: Context,
@@ -82,6 +86,54 @@ private fun shareEvent(
         Toast.makeText(
             context,
             context.getString(R.string.no_share_app_available),
+            Toast.LENGTH_SHORT
+        ).show()
+    }
+}
+
+private fun addEventToCalendar(
+    context: Context,
+    event: Event,
+    displayPrice: String
+) {
+    val startMillis = ReminderScheduler.parseEventDateTime(event.date, event.time)
+    if (startMillis == null) {
+        Toast.makeText(
+            context,
+            context.getString(R.string.calendar_date_parse_error),
+            Toast.LENGTH_LONG
+        ).show()
+        return
+    }
+
+    val calendarDescription = buildList {
+        if (event.price.isNotBlank() && displayPrice.isNotBlank()) {
+            add(context.getString(R.string.share_event_price_label, displayPrice.trim()))
+        }
+        if (event.description.isNotBlank()) {
+            add(event.description.trim())
+        }
+    }.joinToString(separator = "\n\n")
+
+    val calendarIntent = Intent(Intent.ACTION_INSERT).apply {
+        data = CalendarContract.Events.CONTENT_URI
+        putExtra(CalendarContract.Events.TITLE, event.title)
+        if (event.location.isNotBlank()) {
+            putExtra(CalendarContract.Events.EVENT_LOCATION, event.location)
+        }
+        if (calendarDescription.isNotBlank()) {
+            putExtra(CalendarContract.Events.DESCRIPTION, calendarDescription)
+        }
+        putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, startMillis)
+        putExtra(CalendarContract.EXTRA_EVENT_END_TIME, startMillis + DEFAULT_CALENDAR_EVENT_DURATION_MS)
+    }
+
+    try {
+        context.startActivity(calendarIntent)
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(
+            context,
+            context.getString(R.string.no_calendar_app_available),
             Toast.LENGTH_SHORT
         ).show()
     }
@@ -306,6 +358,16 @@ fun EventDetailScreen(
                         }
                     }
                 }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // --- ADD TO CALENDAR ---
+                SecondaryButton(
+                    text = stringResource(R.string.add_to_calendar),
+                    icon = Icons.Default.Event,
+                    onClick = { addEventToCalendar(context, event, displayPrice) },
+                    modifier = Modifier.fillMaxWidth()
+                )
 
                 Spacer(modifier = Modifier.height(20.dp))
 
