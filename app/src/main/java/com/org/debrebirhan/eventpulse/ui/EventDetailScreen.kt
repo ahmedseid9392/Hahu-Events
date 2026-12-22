@@ -1,5 +1,7 @@
 package com.org.debrebirhan.eventpulse.ui
 
+import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -28,8 +30,62 @@ import com.org.debrebirhan.eventpulse.R
 import com.org.debrebirhan.eventpulse.data.Booking
 import com.org.debrebirhan.eventpulse.data.Event
 import com.org.debrebirhan.eventpulse.ui.components.*
+import com.org.debrebirhan.eventpulse.ui.theme.IvoryLight
 import com.org.debrebirhan.eventpulse.viewmodel.AuthViewModel
 import com.org.debrebirhan.eventpulse.viewmodel.EventViewModel
+
+private fun buildShareEventText(
+    context: Context,
+    event: Event,
+    displayPrice: String
+): String {
+    val lines = buildList {
+        if (event.title.isNotBlank()) {
+            add(event.title.trim())
+        }
+        if (event.date.isNotBlank()) {
+            add(context.getString(R.string.share_event_date_label, event.date.trim()))
+        }
+        if (event.time.isNotBlank()) {
+            add(context.getString(R.string.share_event_time_label, event.time.trim()))
+        }
+        if (event.location.isNotBlank()) {
+            add(context.getString(R.string.share_event_venue_label, event.location.trim()))
+        }
+        if (event.price.isNotBlank() && displayPrice.isNotBlank()) {
+            add(context.getString(R.string.share_event_price_label, displayPrice.trim()))
+        }
+    }
+    return lines.joinToString(separator = "\n")
+}
+
+private fun shareEvent(
+    context: Context,
+    event: Event,
+    displayPrice: String
+) {
+    val shareText = buildShareEventText(context, event, displayPrice)
+    val sendIntent = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        if (event.title.isNotBlank()) {
+            putExtra(Intent.EXTRA_SUBJECT, event.title.trim())
+        }
+        putExtra(Intent.EXTRA_TEXT, shareText)
+    }
+    val chooserIntent = Intent.createChooser(
+        sendIntent,
+        context.getString(R.string.share_event_chooser_title)
+    )
+    try {
+        context.startActivity(chooserIntent)
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(
+            context,
+            context.getString(R.string.no_share_app_available),
+            Toast.LENGTH_SHORT
+        ).show()
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -106,11 +162,27 @@ fun EventDetailScreen(
         )
     }
 
+    val priceNum = event.price.toDoubleOrNull() ?: 0.0
+    val displayPrice = if (priceNum == 0.0 || event.price == "0") "Free" else "${event.price} ETB"
+
     Scaffold(
         topBar = {
             AppTopBar(
                 title = if (isOrganizer) "Organizer - ${stringResource(R.string.event_details)}" else stringResource(R.string.event_details),
-                onBackClick = onBack
+                onBackClick = onBack,
+                actions = {
+                    IconButton(
+                        onClick = { shareEvent(context, event, displayPrice) },
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Share,
+                            contentDescription = stringResource(R.string.share_event),
+                            tint = IvoryLight,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
+                }
             )
         }
     ) { paddingValues ->
@@ -238,9 +310,6 @@ fun EventDetailScreen(
                 Spacer(modifier = Modifier.height(20.dp))
 
                 // --- PRICE SECTION ---
-                val priceNum = event.price.toDoubleOrNull() ?: 0.0
-                val displayPrice = if (priceNum == 0.0 || event.price == "0") "Free" else "${event.price} ETB"
-
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
                     shape = RoundedCornerShape(12.dp),
