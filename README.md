@@ -1,6 +1,6 @@
 <div align="center">
 
-  # ⚡ EventPulse (HahuEvents)
+  # ⚡ HahuEvents
 
   **A Modern, Role-Based Android Event Discovery, Ticketing & Management Platform**
 
@@ -11,7 +11,7 @@
   [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
   <p align="center">
-    EventPulse is a feature-packed native Android application built with <b>Kotlin</b> and <b>Jetpack Compose</b>. It enables seamless event discovery, ticket purchasing with QR generation, event creation for organizers, and comprehensive platform moderation for administrators.
+    HahuEvent is a feature-packed native Android application built with <b>Kotlin</b> and <b>Jetpack Compose</b>. It enables seamless event discovery, ticket purchasing with QR generation, event creation for organizers, and comprehensive platform moderation for administrators.
   </p>
 
 </div>
@@ -108,19 +108,6 @@
 
 ---
 
-## 🎥 Video Walkthrough Demo
-
-Watch a complete walkthrough video of the EventPulse application workflow:
-
-<div align="center">
-  <video src="Docs/current_implemented_demo.mp4" controls width="80%"></video>
-  <p>
-    🎬 <i><a href="Docs/current_implemented_demo.mp4">Click here to watch or download the demo video directly (Docs/current_implemented_demo.mp4)</a></i>
-  </p>
-</div>
-
----
-
 ## ✨ Key Features
 
 ### 👤 For Attendees
@@ -145,7 +132,7 @@ Watch a complete walkthrough video of the EventPulse application workflow:
 
 ## 🔄 Application Architecture & Workflow
 
-EventPulse employs modern **MVVM (Model-View-ViewModel)** architecture with declarative **Jetpack Compose** UI and real-time **Firebase** services:
+Hahu Event employs modern **MVVM (Model-View-ViewModel)** architecture with declarative **Jetpack Compose** UI and real-time **Firebase** services:
 
 ```mermaid
 graph TD
@@ -218,8 +205,8 @@ firebase deploy --only firestore:rules
 ### Build Debug APK
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/EventPulse.git
-cd EventPulse
+git clone https://github.com/ahmedseid9392/Hahu-Events.git
+cd Hahu-Events
 
 # Build the debug APK
 ./gradlew assembleDebug
@@ -235,7 +222,7 @@ cd EventPulse
 ## 📁 Project Structure
 
 ```text
-EventPulse/
+Hahu-Events/
 ├── firestore.rules               # Production Firestore Security Rules
 ├── Docs/                         # App Screenshots & Video Demo
 └── app/src/main/java/com/org/debrebirhan/eventpulse/
@@ -259,5 +246,5 @@ The checkout screen currently presents payment options (including Chapa & Mobile
 ---
 
 <div align="center">
-  <sub>Built with ❤️ by Group 9 for Debre Birhan University Mobile Application Engineering</sub>
+  <sub>Built with  by Group 9 for Debre Birhan University Mobile Application Development</sub>
 </div>
