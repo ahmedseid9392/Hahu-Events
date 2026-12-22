@@ -153,4 +153,16 @@
     <string name="booking_free_ticket">ነጻ ቲኬት በመመዝገብ ላይ...</string>
     <string name="initializing_chapa">ቻፓን በማስጀመር ላይ...</string>
     <string name="pay_amount_with_chapa">በቻፓ %s ብር ክፈሉ</string>
+
+    <!-- Share & Calendar -->
+    <string name="share_event">ዝግጅቱን አጋራ</string>
+    <string name="share_event_chooser_title">ዝግጅቱን በዚህ አጋራ</string>
+    <string name="share_event_date_label">ቀን፡ %s</string>
+    <string name="share_event_time_label">ሰዓት፡ %s</string>
+    <string name="share_event_venue_label">ቦታ፡ %s</string>
+    <string name="share_event_price_label">ዋጋ፡ %s</string>
+    <string name="no_share_app_available">ይህን ዝግጅት ለማጋራት የሚያስችል መተግበሪያ አልተገኘም።</string>
+    <string name="add_to_calendar">ወደ ካሌንደር አክል</string>
+    <string name="calendar_date_parse_error">ዝግጅቱን ወደ ካሌንደር ማከል አልተቻለም፡ ትክክለኛ ያልሆነ ቀን ወይም ሰዓት።</string>
+    <string name="no_calendar_app_available">በዚህ መሣሪያ ላይ የካሌንደር መተግበሪያ አልተገኘም።</string>
 </resources>

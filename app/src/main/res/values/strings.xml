@@ -153,5 +153,17 @@
     <string name="booking_free_ticket">Booking Free Ticket...</string>
     <string name="initializing_chapa">Initializing Chapa...</string>
     <string name="pay_amount_with_chapa">Pay %s ETB with Chapa</string>
+
+    <!-- Share & Calendar -->
+    <string name="share_event">Share Event</string>
+    <string name="share_event_chooser_title">Share event via</string>
+    <string name="share_event_date_label">Date: %s</string>
+    <string name="share_event_time_label">Time: %s</string>
+    <string name="share_event_venue_label">Venue: %s</string>
+    <string name="share_event_price_label">Price: %s</string>
+    <string name="no_share_app_available">No app available to share this event.</string>
+    <string name="add_to_calendar">Add to Calendar</string>
+    <string name="calendar_date_parse_error">Unable to add event to calendar: invalid date or time.</string>
+    <string name="no_calendar_app_available">No calendar app available on this device.</string>
 </resources>
 
